@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="128" height="128" fill="#1DB954">
+  <defs>
+    <linearGradient id="musicGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1DB954"/>
+      <stop offset="100%" stop-color="#1ed760"/>
+    </linearGradient>
+  </defs>
+  <g fill="url(#musicGradient)">
+    <path d="M48 8v32.586A6.993 6.993 0 0 0 44 40c-3.314 0-6 2.686-6 6s2.686 6 6 6 6-2.686 6-6V20h10V8H48zM24 32.586A6.993 6.993 0 0 0 20 32c-3.314 0-6 2.686-6 6s2.686 6 6 6 6-2.686 6-6V16h10V4H24v28.586z"/>
+  </g>
+</svg>

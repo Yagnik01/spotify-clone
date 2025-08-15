@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Login</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      background: linear-gradient(135deg, #1db954, #191414);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      font-family: 'Segoe UI', sans-serif;
+      color: #fff;
+    }
+
+    .login-box {
+      background: #121212;
+      padding: 40px;
+      border-radius: 16px;
+      box-shadow: 0 0 20px rgba(0, 0, 0, 0.5);
+      width: 300px;
+      text-align: center;
+    }
+
+    .login-box h2 {
+      margin-bottom: 24px;
+    }
+
+    .login-box input[type="text"],
+    .login-box input[type="password"] {
+      width: 100%;
+      padding: 12px;
+      margin: 10px 0;
+      border: none;
+      border-radius: 8px;
+      background: #1e1e1e;
+      color: #fff;
+      font-size: 14px;
+    }
+
+    .login-box input[type="submit"] {
+      background-color: #1db954;
+      border: none;
+      padding: 12px;
+      width: 100%;
+      border-radius: 30px;
+      color: white;
+      font-weight: bold;
+      cursor: pointer;
+      transition: background 0.3s ease;
+    }
+
+    .login-box input[type="submit"]:hover {
+      background-color: #1ed760;
+    }
+
+    .message {
+      margin-top: 15px;
+      font-size: 14px;
+      color: #a3a3a3;
+    }
+  </style>
+</head>
+<body>
+  <div class="login-box">
+    <h2>Login to Spotify Clone</h2>
+    <form id="loginForm">
+      <input type="text" placeholder="Username" required />
+      <input type="password" placeholder="Password" required />
+      <input type="submit" value="Login" />
+    </form>
+    <div class="message" id="message"></div>
+  </div>
+
+  <script>
+    document.getElementById("loginForm").addEventListener("submit", function (e) {
+      e.preventDefault();
+      const message = document.getElementById("message");
+      message.textContent = "✅ Login successful! Closing...";
+
+      // Send a message to opener window (parent)
+      if (window.opener) {
+        window.opener.postMessage({ login: true, user: "Sample User" }, "*");
+        setTimeout(() => {
+          window.close();
+        }, 1000);
+      }
+    });
+
+    // Simulate backend authentication
+    // Replace with actual API call if needed
+    // Example: fetch('/api/login', {...})
+  </script>
+</body>
+</html>
